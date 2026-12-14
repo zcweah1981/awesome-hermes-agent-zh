@@ -2,7 +2,7 @@
 
 如果你的团队主协作平台是企业微信，那么这一页将帮你把 Hermes Agent 无缝地“请”进团队，成为每个人的智能助理。
 
-我们将走官方推荐的 **AI Bot 长连接**路线，这种方式无需公网 IP 和复杂的回调配置，稳定又高效。
+本页走企业微信官方的 **AI Bot 长连接**路线，不需要自建公网回调。自 Hermes Agent v1.0.0 起，WeCom 适配器不再内置，改由 Hermes Labs 插件 `wecom` 提供，Nous 不提供官方支持。
 
 ![企业微信接入主线图](./assets/wecom-entry-structure-v1.webp "一张流程图，展示了从在企业微信创建机器人，到获取凭据，再到配置 Hermes Gateway 并最终建立连接的完整步骤。")
 
@@ -10,7 +10,7 @@
 
 ## 🔎 搜索收录速答
 
-本页使用企业微信 **AI Bot 长连接**：在 API 模式选择“使用长连接”，取得 Bot ID 与 Secret，配置 `WECOM_BOT_ID`、`WECOM_SECRET` 后启动 Hermes Gateway，再验证消息收发。Gateway 主动连接企业微信 WebSocket，**无需自建公网 HTTPS 回调地址**；不要把另一条 URL 回调路线的配置要求套到本页。上线前核对凭据、访问权限和连接状态，仅终端没有报错还不能证明消息收发成功。相关入口还可以对比[飞书](/docs/china/entry/feishu)、[钉钉](/docs/china/entry/dingtalk)和[API 服务与 Open WebUI](/docs/china/entry/api-service-open-webui)。
+Hermes Agent 1.0 及以上先在运行 Gateway 的同一 profile 中用 `hermes plugins list` 确认 `wecom` 已安装并启用；未安装时按上游说明运行 `hermes plugins install wecom`。然后使用企业微信 **AI Bot 长连接**：在 API 模式选择“使用长连接”，取得 Bot ID 与 Secret，配置 `WECOM_BOT_ID`、`WECOM_SECRET` 后启动 Hermes Gateway，再验证消息收发。Gateway 主动连接企业微信 WebSocket，**无需自建公网 HTTPS 回调地址**；不要把另一条 URL 回调路线的配置要求套到本页。上线前核对凭据、访问权限和连接状态，仅终端没有报错还不能证明消息收发成功。相关入口还可以对比[飞书](/docs/china/entry/feishu)、[钉钉](/docs/china/entry/dingtalk)和[API 服务与 Open WebUI](/docs/china/entry/api-service-open-webui)。
 
 
 ## 🚀 接入三步走
@@ -24,7 +24,7 @@
 
 - **关键点**：选择 **API 模式**，连接方式选择 **使用长连接**。
 
-这是企业微信官方为 Agent 类应用推荐的方式，也是 Hermes 适配器支持得最好的方式。
+这是本页所用的企业微信长连接方式。使用 URL 回调的企业微信应用不沿用这里的配置。
 
 ![企业微信官方创建智能机器人入口截图](./assets/wecom-create-bot-entry-official.webp "企业微信后台创建智能机器人的官方页面截图，清晰地展示了“创建机器人”按钮。")
 
@@ -51,7 +51,7 @@ WECOM_SECRET=your-secret
 hermes gateway
 ```
 
-启动后检查 Gateway 的连接与认证状态，再到对应机器人聊天窗口发送一条测试消息，并确认收到 Hermes 回复。终端没有报错不等于接入验收通过；未收到回复时先检查 Bot ID、Secret、网络连接和访问权限。本页仅依据官方资料说明配置流程，未完成企业微信账户联调。
+启动后检查 Gateway 的连接与认证状态，再到对应机器人聊天窗口发送一条测试消息，并确认收到 Hermes 回复。终端没有报错不等于接入验收通过；未收到回复时，先检查运行 Gateway 的 profile 中 `wecom` 是否已启用，再查 Bot ID、Secret、网络连接和访问权限。本页仅依据官方资料说明配置流程，未完成企业微信账户联调。
 
 ## ⬅️ 上一步
 
@@ -64,5 +64,5 @@ hermes gateway
 ## 📖 出处
 
 - [企业微信智能机器人官方文档](https://developer.work.weixin.qq.com/document/path/101059)
-- [Hermes 官方 WeCom 长连接文档](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/messaging/wecom.md)（2026-11-26 核对长连接与回调路线边界，非账户联调）
+- [Hermes Agent v1.0.0 升级说明：WeCom 移出核心](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0#-upgrade-notes)（版本变化，不是账户联调）
 - [Hermes Gateway 相关说明](/docs/china/entry/api-service-open-webui)
