@@ -1,10 +1,10 @@
 # 📦 04-Hermes Agent 安装教程｜Windows、macOS、Linux 与验证
 
-安装后按使用方式继续：[桌面 App 安装与首个任务](/docs/start/personalize/desktop-app)、[国内模型产品与 Key 配置](/docs/china/models)。终端安装或更新失败看[安装与环境排障](/docs/issues/install-environment)，模型请求返回 401、403、404 看[Provider 排障](/docs/issues/provider-endpoint)。
+想在电脑上用图形界面，先按系统和处理器选择 [v1.0.8 桌面安装包](/docs/start/personalize/desktop-app)。想在终端或服务器运行，按下表选择安装器。已有 VPS 后端时，可以从桌面连接它，无需在服务器上重复安装桌面应用。
 
-> 想从桌面窗口开始，先走[桌面版安装与首个任务](../03-玩出花样/07-用桌面端操作%20Hermes.md)；本页提供官方终端安装路线。安装结束后分别验证命令、环境和模型回复。
+安装后依次检查命令能否找到、版本是否符合预期，再按[国内模型配置](/docs/china/models)完成一次对话。下载失败或 PATH 异常看[安装与环境排障](/docs/issues/install-environment)，请求返回 401、403、404 看[Provider 排障](/docs/issues/provider-endpoint)。
 
-**2026-11-16 发行复核**：[v0.23.1](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.1) 是本次核得的官方最新稳定版。CLI 用 `hermes update` 或官方安装器，Store 通过 Store 更新；Docker／Cloud 按各自渠道处理。`.exe`／`.dmg` 完整桌面包本次未更新，不能把后端号或 main 提交当作新桌面包。下列平台操作保留其注明的历史基线；本轮未执行安装、升级或模型调用。
+CLI 用 `hermes update` 或官方安装器，Store 通过商店更新，Docker 和 Cloud 按各自渠道更新。下文的 [v0.23.1 安装说明](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.1)保留历史环境要求，本次未执行安装、升级或模型调用。
 
 历史问题单独保留：v0.22.2 曾纠正 v0.22.1 的错误发行，并记录“曾在 v0.22.1 Gateway 下运行的会话，在 v0.22.2 无法删除”。这是该版本的限制，不能仅据新版本号直接判定旧会话迁移已经修复；先备份配置和会话，再按自己的渠道验证，避免以删除数据作为排障手段。
 
@@ -15,8 +15,8 @@
 | 环境 | 官方入口 | 注意事项 |
 |---|---|---|
 | macOS Apple Silicon / Windows 10、11 | 官网桌面安装包，或各自终端安装器 | 桌面包版本与 Agent 后端版本分开记录 |
-| macOS Intel | 固定标签明确不支持 | 不把 Apple Silicon 安装包当兼容路线 |
-| Linux / WSL2 | 官方 shell 安装器 | Linux 准备 Git、curl、xz-utils；桌面还需图形会话和编译工具链 |
+| macOS Intel | v1.0.8 未列出 Intel Mac 桌面包 | 不把 Apple Silicon 安装包当兼容路线 |
+| Linux / WSL2 | 终端用官方 shell 安装器 | 终端安装准备 Git、curl、xz-utils。Linux 图形桌面可按架构另选 AppImage |
 | Windows Native | 官方 PowerShell 安装器，Tier 1 支持路线 | 部分功能受平台限制，不能声称与 Linux 功能完全相同 |
 | Docker | 官方镜像与持久数据挂载 | 见[VPS 自托管与 Docker 升级](../05-实战应用/06-VPS%20自托管%20Hermes.md) |
 

@@ -1,4 +1,4 @@
-# 🖥️ 07-用桌面端操作 Hermes
+# 🖥️ 07-Hermes Agent 桌面版下载与安装｜连接本机或 VPS
 
 本页是 Hermes 桌面 App 的安装、模型配置和连接排障教程。先按下表选择操作系统与发行渠道；浏览器中的 [Dashboard 网页控制台](/docs/china/entry/dashboard)使用另一条入口。已有终端安装可从桌面启动步骤继续；模型产品与 Key 先看[国内模型路线](/docs/china/models)，401、403、404 转到[Provider 排障](/docs/issues/provider-endpoint)。
 

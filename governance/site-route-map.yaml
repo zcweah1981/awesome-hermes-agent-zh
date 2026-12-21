@@ -101,10 +101,10 @@ routes:
   page_type: doc-page
   title: "Hermes Agent 安装教程｜Windows、macOS、Linux 与验证"
   section: install-hermes
-  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 官方安装入口，核对 v0.23.1 更新渠道、版本、PATH 与模型回复；安装失败和插件目录问题分别排查。"
+  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 终端安装器或桌面安装包。安装后检查版本、PATH 和首次模型回复，遇到下载失败、命令找不到或接口报错时按步骤排查。"
   order: 6
   status: published
-  updated: '2026-11-16'
+  updated: '2026-12-21'
   source_type: original
   nav_group: 01-先跑起来
   source_refs:
@@ -496,12 +496,12 @@ routes:
   slug: /start/personalize
   module: start
   page_type: module-overview
-  title: 🎨 03-玩出花样
+  title: "Hermes Agent 个性化设置｜SOUL.md 人格、长期记忆与工具"
   section: overview
-  description: 一句话先说清楚：这一阶段仍然只围绕一个助手，先把它调成“更像你、更懂你、更顺手”的长期助手，还不是进入多助手和系统层。
+  description: "想让 Hermes Agent 保持固定的回答风格，或在新会话里记住你的偏好？从 SOUL.md 人格设置和长期记忆开始，按需要切换自定义模型、配置工具集与主题，再了解桌面应用、技能学习和多模型协作的适用场景。"
   order: 33
   status: published
-  updated: '2026-09-30'
+  updated: '2026-12-21'
   source_type: original
   nav_group: 03-玩出花样
 - source: docs/01-从这开始/03-玩出花样/02-让 Hermes 更像你.md
@@ -573,12 +573,12 @@ routes:
   slug: /start/personalize/desktop-app
   module: start
   page_type: doc-page
-  title: "Hermes Agent 桌面版教程｜模型配置与连接排障"
+  title: "Hermes Agent 桌面版下载与安装｜连接本机或 VPS"
   section: desktop-app
-  description: "区分 Hermes v0.22.5 的 CLI、Store、容器与桌面安装包更新渠道，完成模型和文件任务验收，保留旧操作基线。"
+  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 桌面版官方安装包。区分本机运行和连接已有 VPS，核对远端 Gateway、模型配置与工具执行位置。"
   order: 39
   status: published
-  updated: '2026-10-26'
+  updated: '2026-12-21'
   source_type: feature_deep_dive
   nav_group: 03-玩出花样
   source_refs:
@@ -1195,12 +1195,12 @@ routes:
   slug: /china/deploy
   module: china
   page_type: module-overview
-  title: 01-国内部署 | 总览
+  title: "Hermes Agent 国内部署教程｜阿里云和腾讯云轻量服务器怎么选"
   section: overview
-  description: 一句话先说清楚：这一页不是教你立刻敲命令，而是先帮你选对国内部署路线，再进入正确的云厂商教程。
+  description: "在国内服务器上部署 Hermes Agent，阿里云和腾讯云怎么选？对比官方镜像、模型生态和消息接入需求，按所选云厂商进入轻量服务器部署教程。已有可用服务器的用户可以跳过购买步骤，直接查看模型配置和消息平台接入指引。"
   order: 85
   status: published
-  updated: '2026-04-28'
+  updated: '2026-12-21'
   source_type: original
   nav_group: 01-国内部署
   source_refs:
@@ -1320,12 +1320,12 @@ routes:
   slug: /china/models
   module: china
   page_type: module-overview
-  title: 02-国内模型 | 总览
+  title: "Hermes Agent 国内模型路线｜DeepSeek、Kimi、智谱、百炼与兼容接口"
   section: overview
-  description: 一句话先说清楚：这一页不是让你马上挑最强模型，而是先帮你选对国内模型路线，再进入正确的厂商或接口页面。
+  description: "国内模型路线页帮助你在 DeepSeek 按量、Kimi、智谱 GLM、阿里云百炼、腾讯云 Token Plan、MiniMax 与 OpenAI 兼容接口之间做起步选择，并回到国内部署和消息入口完成闭环。"
   order: 92
   status: published
-  updated: '2026-11-03'
+  updated: '2026-12-21'
   source_type: original
   nav_group: 02-国内模型
   source_refs:
@@ -2140,12 +2140,12 @@ routes:
   slug: /reference/latest-features
   module: reference
   page_type: doc-page
-  title: "Hermes Agent v0.23.4｜稳定版更新与桌面渠道"
+  title: "Hermes Agent v1.0.8｜稳定版更新与桌面渠道"
   section: latest-features
-  description: "核对 Hermes Agent v0.23.4 发布日期及 CLI、Store、Docker 更新渠道；区分桌面安装包和 Agent 后端，保留 v0.23.1 插件目录排障。"
+  description: "查看 Hermes Agent v1.0.8 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。另附历史版本插件目录回退的原因和验证步骤。"
   order: 131
   status: published
-  updated: '2026-11-24'
+  updated: '2026-12-21'
   source_type: official-reference
   nav_group: 06-reference
   source_refs:
