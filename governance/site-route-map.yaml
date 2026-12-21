@@ -101,7 +101,7 @@ routes:
   page_type: doc-page
   title: "Hermes Agent 安装教程｜Windows、macOS、Linux 与验证"
   section: install-hermes
-  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 终端安装器或桌面安装包。安装后检查版本、PATH 和首次模型回复，遇到下载失败、命令找不到或接口报错时按步骤排查。"
+  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 终端安装器或桌面安装包。安装后检查版本、PATH 和首次模型回复，已有 VPS 时可连接远端，遇到下载失败、命令找不到或接口报错时按步骤排查。"
   order: 6
   status: published
   updated: '2026-12-21'
@@ -575,7 +575,7 @@ routes:
   page_type: doc-page
   title: "Hermes Agent 桌面版下载与安装｜连接本机或 VPS"
   section: desktop-app
-  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 桌面版官方安装包。区分本机运行和连接已有 VPS，核对远端 Gateway、模型配置与工具执行位置。"
+  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 桌面版官方安装包。区分本机运行和连接已有 VPS，核对远端 Gateway、模型配置与工具执行位置，再用一个本地文件验证首次读写任务。"
   order: 39
   status: published
   updated: '2026-12-21'
@@ -2142,7 +2142,7 @@ routes:
   page_type: doc-page
   title: "Hermes Agent v1.0.8｜稳定版更新与桌面渠道"
   section: latest-features
-  description: "查看 Hermes Agent v1.0.8 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。另附历史版本插件目录回退的原因和验证步骤。"
+  description: "查看 Hermes Agent v1.0.8 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。连接 VPS 前，先检查应用版本、服务器运行版本和镜像标签。另附历史版本插件目录回退的原因和验证步骤。"
   order: 131
   status: published
   updated: '2026-12-21'
