@@ -4,21 +4,20 @@
 
 > 从桌面安装、配模型、完成第一个文件任务开始，再做会议纪要、表格核对和资料整理。需要服务器长期运行时，最后再接远程后端。
 
-**2026-10-26 发行复核**：当前稳定版为 [v0.22.5](https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.5)；说明内日期为 10 月 22 日，GitHub API 实际发布于 10 月 23 日。CLI 可用 `hermes update` 或对应安装器更新，Microsoft Store 通过 Store 更新，Docker／Hermes Cloud 使用各自镜像流程；**`.exe`／`.dmg` 桌面安装包本次没有更新，要等后续 bundled 发行**。桌面应用、后端和安装渠道分别核对，不能把 main 或后端版本当成新桌面包。以下操作保留各节注明的历史基线，本轮只核对官方资料，未安装实测。
+**2026-12-21 发行复核｜先按系统下载，再决定在哪台机器运行**
 
-历史问题单独保留：v0.22.2 曾纠正 v0.22.1 的错误发行，并记录“曾在 v0.22.1 Gateway 下运行的会话，在 v0.22.2 无法删除”。这是该版本的限制，不能据 v0.22.5 的版本号直接判定旧会话迁移已经修复；先备份配置和会话，再按自己的渠道验证，避免以删除数据作为排障手段。
+[官方稳定版 v1.0.8](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8#desktop-downloads)已经提供完整桌面安装包。下表对应发布页，不用到 main 或 canary 找包。
 
+| 你的电脑 | 在官方发布页选哪项 |
+|---|---|
+| Windows，Intel 或 AMD 的 64 位电脑 | Windows · x64；发布页另有 Universal |
+| Windows，ARM64 电脑 | Windows · ARM64。不确定就先看「设置 → 系统 → 关于 → 系统类型」 |
+| macOS，Apple Silicon（M 系列） | macOS · Apple Silicon；本次发布表没有 Intel Mac 包 |
+| Linux | Linux · x64 或 ARM64 的 AppImage；可用 `uname -m` 判断，`x86_64` 选 x64，`aarch64` 选 ARM64 |
 
-**先按发行渠道核对更新：**
+**第一次用，让 Hermes 在这台电脑运行**：安装对应包，启动后配置模型。在本地练习目录用一个无敏感内容的小文件验证首次回复和文件读写。**已经在 VPS 部署 Hermes，只想从电脑操作**：打开桌面的机器连接设置，连已有服务；模型配置、会话和默认工具执行位置看所连接的后端，不会自动复制到本机。不要为了连接桌面重装服务器，也不要把后端端口直接暴露到公网。现行入口和旧版的区别见下文。
 
-| 当前安装方式 | v0.22.5 的更新边界 | 更新后核对 |
-|---|---|---|
-| CLI／源码安装 | `hermes update` 或官方对应安装器；稳定与 main 渠道分开 | `hermes --version`、命令路径、运行 profile |
-| Microsoft Store | 通过 Store 更新，不使用源码更新命令替代 | 实际应用版本与连接后端版本 |
-| `.exe`／`.dmg` 完整桌面包 | 本次没有新包，等待后续 bundled 发行 | 不因后端显示 0.22.5 就认定 UI 已更新 |
-| Docker／Hermes Cloud | 按镜像／托管服务流程，不能靠容器内更新代替重建 | 镜像标签、数据挂载与实际后端版本 |
-
-例如 CLI 已显示 0.22.5、桌面安装包仍是原版本，可能符合本次渠道安排；先核对发布说明，不要因此反复重装。远程连接还要记录服务器上的 Agent 版本。
+桌面应用版本、Agent 发行版本、远端实际运行版本分别核对；Microsoft Store 走自己的更新渠道。下文部分界面及远程旧方案保留其历史基线；本轮核对官方资料，未安装或连接实测。
 
 v0.21.7 的源码安装默认跟随 stable；git checkout 桌面可在 Settings → About → Updates 切换 Stable releases / Every commit。这个开关不改变 Store、MSIX 或 bundled 包的更新渠道；源码领先 latest 时不会降级，fork／mirror 仍走 main。详情见[版本与更新通道](/docs/reference/latest-features)。
 
@@ -58,7 +57,7 @@ Desktop 使用与 CLI/Gateway 相同的 Agent 核心。同一后端、同一 pro
 | macOS Apple Silicon | 从[官方桌面入口](https://hermes-agent.nousresearch.com/desktop)取得对应安装包 | 能启动窗口，并完成模型配置 |
 | macOS Intel | 固定标签的安装说明明确不支持 Intel Mac | 不把 Apple Silicon 安装包当作兼容方案 |
 | Windows 10 / 11 | 官方桌面安装包；核对架构与下载项。终端安装也有原生 PowerShell 路线 | 窗口启动与首次回复分别验证；部分功能有平台限制 |
-| Linux | 先用官方 shell 安装器，再执行 `hermes desktop`；Debian/Ubuntu 桌面构建需要 `build-essential`，其他发行版准备 `g++` 等等效工具链 | 有可用图形会话，原生模块安装完成，窗口能打开 |
+| Linux | 新装优先选官方发布表的 AppImage；已有源码安装可参考下方的 CLI 启动及构建示例 | 有可用图形会话，原生模块安装完成，窗口能打开 |
 | WSL2 | CLI 是支持路线；桌面运行涉及 WSLg，不能把普通 SSH shell 当图形桌面 | 核对图形环境及工具实际访问的 Windows/WSL 文件位置 |
 
 已有 CLI 安装时，可在对应环境启动：
@@ -180,9 +179,11 @@ Windows 将路径换成自己的练习目录，并给含空格的路径加引号
 
 > 本机继续负责桌面显示与输入，工具和文件任务在所连后端执行；云端模型推理依然由模型 provider 执行。远程模式不会让本机零开销，也不自动复制本地文件。
 
-### 服务器端：桌面服务与消息服务分别配置
+**现行官方文档**：在 **Settings → Machines** 选择 **Remote machine**，连接远端 Hermes Gateway 已开启的 **Webapp listener**（文档默认 `9120`）。优先用可信私网或已配置身份验证的 HTTPS，不直接开放该端口。输入服务 URL 并登录后，先用连接测试核对 HTTP 与 WebSocket，再发一个只读任务确认目标机器、profile 和工作目录。Telegram／飞书已经能回消息，不代表 Webapp listener 已启用。菜单不同时先核对已安装版本和[官方桌面文档](https://hermesagent.com/docs/user-guide/multi-connection-desktop)；不要把旧服务直接改端口来迁移。
 
-官方桌面连接的是 **`hermes serve` HTTP/WebSocket 后端**，默认端口 **9119**。`hermes gateway run` 负责 Telegram/飞书等消息平台；只有消息 Gateway 就绪，不能证明桌面已可连接。
+### 旧版参考：`hermes serve` 与消息服务分别配置
+
+下面是本文历史基线使用的 **`hermes serve` HTTP/WebSocket** 方案（示例端口 **9119**），不是现行 Gateway Webapp 默认配置。已在使用旧版时才按原版本文档核对；新部署优先走上面的现行路径。
 
 先在远端完成模型配置。以下路线使用已建立的 VPN / 可信私网，选择远端实际 VPN 地址，不将用户名密码后端直接暴露到公网。
 
@@ -203,7 +204,7 @@ hermes serve --host <远端VPN地址> --port 9119
 
 从已接入同一 VPN 的电脑检查 `http://<远端VPN地址>:9119/api/status`：非回环绑定下鉴权应启用，并列出 `basic` provider。服务需要持续运行，后续再按实际部署环境设置进程管理。消息平台另行运行 Gateway，避免重复进程使用同一 Bot Token。公网连接需采用官方 OAuth/网络保护方案，详见固定标签桌面文档。
 
-### 桌面端：登录并确认执行位置
+### 旧版桌面端：登录并确认执行位置
 
 1. 打开 **Settings → Gateways → Connection mode → Remote gateway**，填写远端 URL；旧版设置页面名称可能不同。
 2. **Sign in** 输入远端配置的用户名密码；OAuth 后端按其显示的登录入口完成认证。
