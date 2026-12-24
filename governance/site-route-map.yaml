@@ -1525,10 +1525,10 @@ routes:
   page_type: doc-page
   title: "Hermes Agent Dashboard 网页控制台｜启动与远程访问"
   section: dashboard
-  description: "使用浏览器访问 Hermes Dashboard：确认服务、监听地址和认证，查看会话与任务，再按需要配置安全的远程访问；桌面 App 使用单独教程。"
+  description: "按版本区分 Hermes Webapp 和旧 Dashboard，查询 9120 与 9119 端口、获取一次性登录链接，通过 SSH 隧道访问 VPS，并预览后端迁移。"
   order: 101
   status: published
-  updated: '2026-10-26'
+  updated: '2026-12-24'
   source_type: original
   nav_group: 03-国内入口
   source_refs:
@@ -1537,9 +1537,9 @@ routes:
     official:
     - hermes-official-docs
   source_review:
-    state: needs-official-check
-    checked_at: '2026-10-26'
-    note: Partial accuracy correction only; remaining tutorial commands and platform behavior require separate verification.
+    state: official-source-confirmed
+    checked_at: '2026-12-24'
+    note: "对照 Hermes Agent v1.1.0 官方文档复核 Webapp 与旧 Dashboard 的状态、登录、端口及迁移预览，未实测登录和迁移。"
 - source: docs/03-国内落地/03-国内入口/03-API 服务与 Open WebUI.md
   slug: /china/entry/api-service-open-webui
   module: china
@@ -1777,7 +1777,7 @@ routes:
   description: "按安装渠道与操作系统排查 Hermes 命令、PATH、依赖和下载错误，区分原生 Windows、WSL2、桌面包及 Docker，避免盲目换源或重装。"
   order: 114
   status: published
-  updated: '2026-11-10'
+  updated: '2026-12-24'
   source_type: original
   nav_group: 05-遇到问题
   source_refs:
@@ -1787,9 +1787,8 @@ routes:
     - hermes-official-docs
   source_review:
     state: official-source-confirmed
-    checked_at: '2026-10-26'
-    note: "2026-10-26局部复核v0.22.5 tag与更新渠道、PM运行时及插件迁移；exe/dmg本次未更新，旧会话限制保留历史限定，未安装实测。"
-    # 2026-11-03：固定 v0.22.5 文档离线复核 Termux APT 和 PM 运行时边界；未安装实测。
+    checked_at: '2026-12-24'
+    note: "对照 Hermes Agent v1.1.0 官方文档复核安装路径、系统要求、日志、更新渠道与 PM 诊断，未逐平台安装实测。"
 - source: docs/05-遇到问题/03-模型 Provider 与自定义 endpoint 问题.md
   slug: /issues/provider-endpoint
   module: issues
