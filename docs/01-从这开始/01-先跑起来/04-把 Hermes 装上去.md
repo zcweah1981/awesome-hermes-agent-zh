@@ -1,59 +1,57 @@
 # 📦 04-Hermes Agent 安装教程｜Windows、macOS、Linux 与验证
 
-想在电脑上用图形界面，先按系统和处理器选择 [v1.0.8 桌面安装包](/docs/start/personalize/desktop-app)。想在终端或服务器运行，按下表选择安装器。已有 VPS 后端时，可以从桌面连接它，无需在服务器上重复安装桌面应用。
+在 Windows、macOS 或 Linux 上安装 Hermes Agent，先选图形桌面或命令行。想直接打开窗口聊天，按下表核对系统和处理器，再下载 [v1.1.1 桌面包](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1#desktop-downloads)。在 VPS 上运行，选终端安装器；已有后端可以从[桌面应用](/docs/start/personalize/desktop-app)连接。
 
-安装后依次检查命令能否找到、版本是否符合预期，再按[国内模型配置](/docs/china/models)完成一次对话。下载失败或 PATH 异常看[安装与环境排障](/docs/issues/install-environment)，请求返回 401、403、404 看[Provider 排障](/docs/issues/provider-endpoint)。
-
-CLI 用 `hermes update` 或官方安装器，Store 通过商店更新，Docker 和 Cloud 按各自渠道更新。下文的 [v0.23.1 安装说明](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.1)保留历史环境要求，本次未执行安装、升级或模型调用。
-
-历史问题单独保留：v0.22.2 曾纠正 v0.22.1 的错误发行，并记录“曾在 v0.22.1 Gateway 下运行的会话，在 v0.22.2 无法删除”。这是该版本的限制，不能仅据新版本号直接判定旧会话迁移已经修复；先备份配置和会话，再按自己的渠道验证，避免以删除数据作为排障手段。
-
-![历史终端安装示意图](../../assets/rm2-2-install-hermes-01-install-command-running.webp)
+桌面版打开后，选好模型并发送一条测试消息。命令行安装后，重新打开终端，运行 `hermes --version` 和 `hermes doctor`，再按[国内模型配置](/docs/china/models)验证首次回复。[下载失败或找不到 hermes 命令](/docs/issues/install-environment)时先查网络和 PATH；模型请求返回 401、403、404 时看 [Provider 排障](/docs/issues/provider-endpoint)。
 
 ## 🧭 先选对应系统与入口
 
 | 环境 | 官方入口 | 注意事项 |
 |---|---|---|
-| macOS Apple Silicon / Windows 10、11 | 官网桌面安装包，或各自终端安装器 | 桌面包版本与 Agent 后端版本分开记录 |
-| macOS Intel | v1.0.8 未列出 Intel Mac 桌面包 | 不把 Apple Silicon 安装包当兼容路线 |
-| Linux / WSL2 | 终端用官方 shell 安装器 | 终端安装准备 Git、curl、xz-utils。Linux 图形桌面可按架构另选 AppImage |
-| Windows Native | 官方 PowerShell 安装器，Tier 1 支持路线 | 部分功能受平台限制，不能声称与 Linux 功能完全相同 |
+| Windows 11 22H2 及以上 | Microsoft Store 或 `.appinstaller` 安装 MSIX，也可用 PowerShell | 商店和 MSIX 桌面包要求 x64 或 ARM64，运行 `winver` 查看系统版本 |
+| Windows 10 或 Windows 11 22H2 之前的版本 | 原生 PowerShell 或 WSL2 | 在 PowerShell 用 `install.ps1`，在 WSL2 终端用 `install.sh`，二选一 |
+| macOS Apple Silicon | macOS 13 及以上可下载 DMG，拖入“应用程序” | 较旧系统用终端安装器 |
+| macOS Intel | 在终端运行 `install.sh` | Apple Silicon 桌面包不适用 |
+| Linux 桌面 | 终端安装器，或按架构选 AppImage | x86_64 需 glibc 2.35+，ARM64 需 2.39+，同时检查 FUSE 支持 |
+| Linux 服务器 / WSL2 | 终端运行 `install.sh` | 无图形环境无需安装桌面包 |
 | Docker | 官方镜像与持久数据挂载 | 见[VPS 自托管与 Docker 升级](../05-实战应用/06-VPS%20自托管%20Hermes.md) |
 
-Windows 用户可按实际需要选择原生或 WSL2。固定标签已将 Windows 原生安装列为 Tier 1，不再沿用旧文“early beta”；具体功能仍对照官方 Windows 功能矩阵。
+桌面包清单以对应版本的发布页为准。安装条件和原生 Windows 功能限制见[官方安装指南](https://hermesagent.com/docs/getting-started/installation)。连接远端时请分别记录桌面应用和服务器上 Agent 的版本。
 
 ## ⚡ 使用官方安装器
 
 ### Linux / macOS Apple Silicon / WSL2
 
-先确认安装发生在预期的本机或远端、`git --version` 正常。Debian/Ubuntu 可先准备依赖：
+先确认终端连的是要安装的电脑或服务器。仅在 Debian / Ubuntu 缺少依赖时运行下面两行，macOS 跳过这一步。
 
 ```bash
 sudo apt update
 sudo apt install -y git curl xz-utils
-# 需要桌面时再准备 build-essential，并确认有图形会话
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+```
+
+在 Linux、macOS（包括 Intel Mac）或 WSL2 终端运行：
+
+```bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 ### Windows 原生 PowerShell
 
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
-固定 v0.23.1 文档的一方安装器由 **PM 管理运行时，使用 Python 3.14**；它依据锁文件准备工具，不是直接采用系统里任意 Node/Python。旧 v2026.9.24 的 `>=3.11,<3.14` 仅是本文历史操作基线，不要用它降级或替换新安装器的托管环境。源码构建与完整桌面包也不同：完整包不需要首次构建基础运行时，源码构建才按对应版本准备工具链。[固定提交安装说明](https://github.com/NousResearch/hermes-agent/blob/3b421578588243f920886e6fe79a6faa87ea026e/website/docs/getting-started/installation.md)
+![历史终端安装示意图](../../assets/rm2-2-install-hermes-01-install-command-running.webp)
 
 官方不支持 PyPI / `pip install hermes-agent`、`uv tool install hermes-agent` 发行安装，也不支持 `brew install hermes-agent` 路线。不要把同名第三方包当官方软件。
-
-v0.21.7 官方源码安装更新默认跟随 stable；已领先 latest 时不降级，main 需明确选择，fork／mirror 仍保持 main。Store／MSIX／bundled 包按自身渠道更新，不能统一套用源码更新器。完整边界见[最新版本与更新通道](/docs/reference/latest-features)。
-
-插件安装时搜不到新插件、仍得到旧目录固定版本？v0.23.0 及更早客户端可能遇到目录大小上限回退，先核对[插件目录排障](/docs/issues/tools-skills-mcp#plugin-catalog-fallback)，不要靠反复重装解决。
 
 ## 🔄 安装后重新加载 shell
 
 Bash 可运行 `source ~/.bashrc`，Zsh 可运行 `source ~/.zshrc`；不确定时重新打开终端。Windows 原生关闭并重新打开 PowerShell。不要在 PowerShell 中执行 Bash 的 `source` 命令。
 
 ## ✅ 分层验证
+
+以下命令检查终端里的 CLI。只使用桌面应用时，先在窗口内确认所选后端和模型能正常回复。
 
 ```bash
 hermes --version
@@ -89,8 +87,21 @@ hermes model       # 只设置 provider、凭据与模型
 
 国内环境要分别判断脚本、依赖、模型与消息平台的可达性。不要用替换成来源不明脚本的办法掩盖失败；排障见[安装更新与环境问题](../../05-遇到问题/02-安装更新与环境问题.md)。资源需求取决于浏览器、并发、本地模型和文件任务，不能把“2 GB 必够”作为通用门槛。
 
+## 旧版本升级与兼容性记录
+
+CLI 用 `hermes update` 或官方安装器，Store 通过商店更新，Docker 和 Cloud 按各自渠道更新。下文的 [v0.23.1 安装说明](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.1)保留历史环境要求，本次未执行安装、升级或模型调用。
+
+历史问题单独保留：v0.22.2 曾纠正 v0.22.1 的错误发行，并记录“曾在 v0.22.1 Gateway 下运行的会话，在 v0.22.2 无法删除”。这是该版本的限制，不能仅据新版本号直接判定旧会话迁移已经修复；先备份配置和会话，再按自己的渠道验证，避免以删除数据作为排障手段。
+
+固定 v0.23.1 文档的一方安装器由 **PM 管理运行时，使用 Python 3.14**；它依据锁文件准备工具，不是直接采用系统里任意 Node/Python。旧 v2026.9.24 的 `>=3.11,<3.14` 仅是本文历史操作基线，不要用它降级或替换新安装器的托管环境。源码构建与完整桌面包也不同：完整包不需要首次构建基础运行时，源码构建才按对应版本准备工具链。[固定提交安装说明](https://github.com/NousResearch/hermes-agent/blob/3b421578588243f920886e6fe79a6faa87ea026e/website/docs/getting-started/installation.md)
+
+v0.21.7 官方源码安装更新默认跟随 stable；已领先 latest 时不降级，main 需明确选择，fork／mirror 仍保持 main。Store／MSIX／bundled 包按自身渠道更新，不能统一套用源码更新器。完整边界见[最新版本与更新通道](/docs/reference/latest-features)。
+
+插件安装时搜不到新插件、仍得到旧目录固定版本？v0.23.0 及更早客户端可能遇到目录大小上限回退，先核对[插件目录排障](/docs/issues/tools-skills-mcp#plugin-catalog-fallback)，不要靠反复重装解决。
+
 ## 📖 官方依据
 
+- [官方安装指南](https://hermesagent.com/docs/getting-started/installation)和 [v1.1.1 发布清单](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1#desktop-downloads)。
 - [固定标签安装说明](https://github.com/NousResearch/hermes-agent/blob/v2026.9.24/website/docs/getting-started/installation.md)。
 - [固定标签平台支持](https://github.com/NousResearch/hermes-agent/blob/v2026.9.24/website/docs/getting-started/platform-support.md)。
 - [固定标签 Windows 功能矩阵](https://github.com/NousResearch/hermes-agent/blob/v2026.9.24/website/docs/user-guide/windows-native.md)。
@@ -99,5 +110,6 @@ hermes model       # 只设置 provider、凭据与模型
 ## ➡️ 下一步
 
 - 下一步：[05-配好 AI 大模型并完成第一次互动](./05-配好%20AI%20大模型并完成第一次互动.md)
+- 已收到第一条回复：[设置偏好和记忆](/docs/start/personalize)
 - 回到：[01-先跑起来](./01-总览.md)
 - 桌面主线：[安装与办公实战](../03-玩出花样/07-用桌面端操作%20Hermes.md)

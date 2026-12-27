@@ -104,7 +104,7 @@ routes:
   description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 终端安装器或桌面安装包。安装后检查版本、PATH 和首次模型回复，已有 VPS 时可连接远端，遇到下载失败、命令找不到或接口报错时按步骤排查。"
   order: 6
   status: published
-  updated: '2026-12-21'
+  updated: '2026-12-27'
   source_type: original
   nav_group: 01-先跑起来
   source_refs:
@@ -115,8 +115,8 @@ routes:
     - hermes-official-github
   source_review:
     state: official-source-confirmed
-    checked_at: '2026-11-16'
-    note: "2026-11-16复核v0.23.1发布和固定安装文档，按渠道区分CLI/Store/容器与未更新的exe/dmg；保留旧平台操作基线，未安装实测。"
+    checked_at: '2026-12-27'
+    note: "核对 v1.1.1 发布清单和官方安装指南中的桌面包要求与终端命令，保留历史版本说明，未安装实测。"
 - source: docs/01-从这开始/01-先跑起来/05-配好 AI 大模型并完成第一次互动.md
   slug: /start/get-running/first-hello
   module: start
@@ -172,7 +172,7 @@ routes:
   description: "用社区 xhs-lab Pack 整理小红书选题、标题和文案草稿，准备真实输入并逐项人工审校；说明安装、配图和发布边界，不承诺自动发布或完成时限。"
   order: 10
   status: published
-  updated: '2026-11-16'
+  updated: '2026-12-27'
   source_type: original
   nav_group: 01-内容创作与发布
 - source: docs/02-现成方案/01-内容创作与发布/03-公众号写作助手.md
@@ -1651,10 +1651,10 @@ routes:
   page_type: doc-page
   title: 08-个人微信
   section: personal-wechat
-  description: 🎯 一句话结论：如果你希望把 Hermes 放进自己最常用的移动端聊天入口里，随时随地直接发消息提问，那么这页要帮你先把“运行 Setup Wizard → 选择 Weixin → 扫终端二维码 → 手机确认登录 → 保存账号凭据 → 启动 Gateway”这条主线跑顺。
+  description: "使用个人微信接入 Hermes Agent，在终端运行 hermes gateway setup，选择 Weixin 并用手机扫码登录。检查私聊权限，启动 Gateway 验证回复。遇到没有二维码、找不到账号或收不到消息时，按插件、配置和模型逐项排查。"
   order: 107
   status: published
-  updated: '2026-07-29'
+  updated: '2026-12-27'
   source_type: original
   nav_group: 03-国内入口
   source_refs:
@@ -1663,9 +1663,9 @@ routes:
     official:
     - hermes-official-docs
   source_review:
-    state: needs-official-check
-    checked_at: '2026-05-02'
-    note: R1 maps China landing pages to Hermes official docs; provider-specific claims are deferred to R2 where applicable.
+    state: official-source-confirmed
+    checked_at: '2026-12-27'
+    note: "核对官方 Weixin 插件恢复、扫码向导和凭据保存说明，未扫码或实测消息收发。"
 - source: docs/03-国内落地/03-国内入口/09-iMessage-接入（Photon-Spectrum）.md
   slug: /china/entry/imessage
   module: china
