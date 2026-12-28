@@ -1195,12 +1195,12 @@ routes:
   slug: /china/deploy
   module: china
   page_type: module-overview
-  title: "Hermes Agent 国内部署教程｜阿里云和腾讯云轻量服务器怎么选"
+  title: "Hermes Agent 国内部署教程｜已有 VPS、阿里云与腾讯云轻量服务器"
   section: overview
-  description: "在国内服务器上部署 Hermes Agent，阿里云和腾讯云怎么选？对比官方镜像、模型生态和消息接入需求，按所选云厂商进入轻量服务器部署教程。已有可用服务器的用户可以跳过购买步骤，直接查看模型配置和消息平台接入指引。"
+  description: "在国内服务器上部署 Hermes Agent，已有 Linux VPS 怎样安装并验证？按终端或 Docker 选择步骤，检查模型回复、Gateway 状态和持久化目录。需要新购服务器时，对照阿里云和腾讯云轻量服务器教程，确认镜像、网络和消息接入条件。"
   order: 85
   status: published
-  updated: '2026-12-21'
+  updated: "2026-12-28"
   source_type: original
   nav_group: 01-国内部署
   source_refs:
@@ -1209,9 +1209,9 @@ routes:
     official:
     - hermes-official-docs
   source_review:
-    state: needs-official-check
-    checked_at: '2026-05-02'
-    note: R1 maps China landing pages to Hermes official docs; provider-specific claims are deferred to R2 where applicable.
+    state: official-source-confirmed
+    checked_at: "2026-12-28"
+    note: "复核 Hermes v1.1.1 安装、Gateway 和 Docker 挂载文档。云厂商镜像与地区可用性需在控制台核实，未开通实例。"
 - source: docs/03-国内落地/01-国内部署/02-阿里云轻量服务器部署教程.md
   slug: /china/deploy/alicloud-lite-server
   module: china
@@ -1387,12 +1387,12 @@ routes:
   slug: /china/models/glm-coding-plan
   module: china
   page_type: doc-page
-  title: "智谱 GLM Coding Plan 接入 Hermes｜端点、团队 Key 与调度"
+  title: "智谱 GLM Coding Plan 接入 Hermes｜国内端点与 API Key 配置"
   section: glm-coding-plan
-  description: "按 v2026.9.24 配置 Hermes 的 GLM provider 和国内编程端点，核对个人与团队 Key、通用 Agent 次级调度、排队与限流；未进行付费联调。"
+  description: "如何在 Hermes Agent 中使用智谱 GLM Coding Plan？核对国内编程专用端点、个人与团队 API Key，配置原生 zai 提供商并验证模型回复与套餐用量。遇到认证失败、模型不可用或限流时，按错误码检查账户权限和调度规则。"
   order: 95
   status: published
-  updated: "2026-11-10"
+  updated: "2026-12-28"
   source_type: original
   nav_group: 02-国内模型
   source_refs:
@@ -1404,8 +1404,8 @@ routes:
     - zhipu-glm
   source_review:
     state: provider-official-source-confirmed
-    checked_at: "2026-10-05"
-    note: "已读取厂商接入与 quick-start 原文，确认 Hermes 通用 Agent 次级调度、编程端点与团队 Key 边界；固定版凭据映射已核，未付费联调，不新增完整验证速查产品。"
+    checked_at: "2026-12-28"
+    note: "已核对智谱个人、团队与标准 API Key、Chat Completion 端点及调度规则，复核 Hermes v1.1.1 中 zai 凭据和端点映射，未付费联调。"
 - source: docs/03-国内落地/02-国内模型/05-MiniMax Token Plan.md
   slug: /china/models/minimax-token-plan
   module: china
@@ -2139,12 +2139,12 @@ routes:
   slug: /reference/latest-features
   module: reference
   page_type: doc-page
-  title: "Hermes Agent v1.1.1｜稳定版更新与桌面渠道"
+  title: "Hermes Agent 版本更新教程｜v1.1.1 稳定版与升级验证"
   section: latest-features
-  description: "查看 Hermes Agent v1.1.1 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。连接 VPS 前，先检查应用版本、服务器运行版本和镜像标签。另附历史版本插件目录回退的原因和验证步骤。"
+  description: "Hermes Agent 怎么更新到稳定版？查看 v1.1.1 发布说明，先核对桌面安装包与远程后端版本，再按 CLI、Microsoft Store 或 Docker 容器选择升级方式。了解如何检查更新、验证 Gateway 状态、处理升级失败，以及历史插件目录回退问题。"
   order: 131
   status: published
-  updated: '2026-12-28'
+  updated: "2026-12-28"
   source_type: official-reference
   nav_group: 06-reference
   source_refs:
@@ -2155,8 +2155,8 @@ routes:
     - hermes-official-docs
   source_review:
     state: official-source-confirmed
-    checked_at: '2026-12-28'
-    note: "复核 v1.1.1 稳定发布 API、正文六项桌面下载与 Mobile/Gateway 登录修复，历史插件目录排障保留，未安装、升级或调用 API 实测。"
+    checked_at: "2026-12-28"
+    note: "核对 v1.1.1 正式发布与更新指南，区分源码、桌面、Store 与 Docker 更新，并保留历史插件目录排障。未执行升级。"
 - source: docs/03-国内落地/02-国内模型/09-MiMo V2.6 接入.md
   slug: /china/models/mimo-v26
   module: china

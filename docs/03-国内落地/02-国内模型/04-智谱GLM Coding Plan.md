@@ -1,26 +1,21 @@
-# 04-智谱 GLM Coding Plan
+# 04-智谱 GLM Coding Plan 接入 Hermes｜国内端点与 API Key 配置
 
-> 资料复核（2026-10-05）：已读取官方快速开始与接入工具页，确认 Hermes Agent 在支持名单及国内 OpenAI Chat Completion 编程端点。Hermes 属通用 Agent，采用次级调度，高负载可排队或限流。固定版本配置、账号权限与实际调用仍须分别验收；本页未完成付费联调，暂不新增完整验证速查产品。
+要让 Hermes Agent 使用国内智谱 GLM Coding Plan，先确认 **Key 属于哪种套餐**，再指定国内编程端点。模型能回复只说明请求成功，实际扣了哪份额度还要去智谱控制台核对。
 
-复核日期：2026-10-05。接入配置对照 Hermes 稳定标签 v2026.9.24；厂商模型与套餐按下列官方来源复核。未调用 API、购买套餐或完成桌面安装实测。
+## 国内 Coding Plan 怎么配置？
 
-> 💡 **速答**：Hermes 可以通过原生 `zai` provider 接入 GLM。国内 Coding Plan 要一起核对账户、Key 和编程专用端点，不能只凭“认证成功”判断已使用套餐额度。
+1. **选对 Key。** 按[智谱快速开始](https://docs.bigmodel.cn/cn/coding-plan/quick-start)，个人用户到「个人编程套餐 → 套餐概览」，团队成员到「团队编程套餐 → 我的套餐」。新建的个人、团队和标准按量 API Key 互不通用。
+2. **指定端点。** 在当前配置对应的 `.env` 中设置 `GLM_API_KEY` 和 `GLM_BASE_URL=https://open.bigmodel.cn/api/coding/paas/v4`。此地址用于国内编程套餐的 Chat Completions 协议。不要附加 `/chat/completions`，也不要将真实 Key 贴进聊天或截图。
+3. **选择模型。** 重开终端会话，运行 `hermes model`，选择 `Z.AI / GLM`（`zai`）和当前套餐可用的模型。如果连接的是 VPS，请在实际运行 Agent 的服务器上操作。
+4. **核对用量。** 先记下套餐余量，再启动 `hermes`，新建会话发送「只回复 OK」。检查实际使用的模型和套餐用量记录，若有延迟，等记录刷新后再判断。测试可能消耗额度。
 
-配置前先核对这四项：
+## 连接失败先查什么？
 
-1. **产品与账户**：确认使用国内个人或团队 Coding Plan；普通按量 API、国际 Z.AI 与国内 Coding 的账户和计费不要混用。
-2. **Key 与端点**：使用对应个人或团队套餐的 Key，写入 `GLM_API_KEY`，同时设置 `GLM_BASE_URL=https://open.bigmodel.cn/api/coding/paas/v4`。不要把真实 Key 放进截图或排障记录。
-3. **Provider 与模型**：用 `hermes model` 选择 `z.ai / GLM`（ID 为 `zai`），再选择当前账号可用的模型。
-4. **最小验证与计费**：发送一次短请求，核对回复和厂商用量记录。请求可能收费；能返回回复不等于计费路线已确认，本页也未进行付费联调。
+- **401 或 403**：核对 Key 所属产品、团队席位、模型权限和当前配置。换过 Key 时，确认运行中的进程已重新加载配置。
+- **404 或模型不可用**：核对协议、Base URL 和模型 ID。国内标准按量端点与编程端点相差一段 `/coding`。
+- **429 或长时间等待**：先查套餐用量，再看返回的限流提示。[智谱接入工具说明](https://docs.bigmodel.cn/cn/coding-plan/tool/others)将 Hermes 列为通用 Agent，采用次级调度，高负载时可能排队或限流。详见[模型接入报错排查](/docs/issues/provider-endpoint)。
 
-已配置却收到 401、403 或 404？先按[模型接入报错排查](/docs/issues/provider-endpoint)核对凭据、协议与端点。出现排队或限流时，先看套餐用量和厂商返回信息，不用反复更换 Key 或重装 Hermes 代替定位。
-
-这一页只解决一件事：帮你判断 GLM Coding Plan 值不值得买，以及怎么按 Hermes 原生 `z.ai / GLM` provider 路线把它接起来。
-
-这一页先不解决：
-- 最低门槛按量起步应该选哪条路
-- 统一套餐聚合入口该选阿里云还是腾讯云
-- 你已经有 OneAPI / NewAPI / LM Studio / Ollama 时该怎么复用兼容层
+2026-12-28 按 Hermes Agent v1.1.1 源码和智谱官方文档复核，未购买套餐或进行付费联调。
 
 ## 🚀 先看主线
 
@@ -96,7 +91,7 @@ Hermes 官方 provider 文档已经明确列出：
 
 继续使用 `zai` / `GLM_API_KEY`。国内 Coding Plan 显式设置 `GLM_BASE_URL=https://open.bigmodel.cn/api/coding/paas/v4`，避免自动探测找到可认证的其他 endpoint 后，误以为消耗了套餐。按量 `/api/paas/v4`、国际 Z.AI 与国内 Coding 的账户/计费不同。
 
-当前 `glm-5.3` 已进入 Coding Plan；`glm-5.3-flash` 的模态和账户可用性另查官方模型页。**GLM-5.3 不支持关闭思考**，不要沿用 `reasoning: none` 或 `thinking.type: disabled`。厂商支持 `low/high/max`，Hermes 的映射以对应版本为准，先验收实际请求与报错。国内套餐价未获取可靠正文，本页不猜价格或复制国际美元套餐。
+使用 GLM-5.3 前先核对当前套餐的模型列表。`glm-5.3-flash` 的模态和账户可用性另查官方模型页。**GLM-5.3 不支持关闭思考**，不要沿用 `reasoning: none` 或 `thinking.type: disabled`。厂商支持 `low/high/max`，Hermes 的映射以对应版本为准，先验收实际请求与报错。国内套餐价未获取可靠正文，本页不猜价格或复制国际美元套餐。
 
 ## 🧰 怎么把 GLM 接进 Hermes
 
@@ -140,7 +135,7 @@ Hermes 官方 provider 文档已经明确列出：
 
 怎么做：
 - 完成你选择的订阅 / 开通流程
-- 在官方开发者或控制台入口里生成 API Key
+- 在个人编程套餐或团队编程套餐页面创建专属 Key，避免复制标准 API 的 Key
 - 保存好这把 Key
 
 看到什么算成功：
@@ -160,10 +155,10 @@ Hermes 官方 provider 文档已经明确列出：
 
 怎么做：
 - 打开 `~/.hermes/.env`
-- 写入：
+- 将下方星号替换为自己的套餐 Key。已有同名配置时更新原行，避免重复。
 
-```bash
-GLM_API_KEY=替换为真实密钥
+```dotenv
+GLM_API_KEY=***
 GLM_BASE_URL=https://open.bigmodel.cn/api/coding/paas/v4
 ```
 
@@ -216,7 +211,7 @@ hermes model
 
 怎么做：
 - 启动 Hermes
-- 先发一句最短问题，例如让它做一句自我介绍
+- 发送「只回复 OK」，然后核对对应套餐的用量记录
 - 先确认会话能正常返回，再继续跑更复杂的任务
 
 看到什么算成功：
@@ -289,8 +284,8 @@ hermes model
 - [Coding Plan 快速开始](https://docs.bigmodel.cn/cn/coding-plan/quick-start)
 - [GLM-5.3 与思考限制](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3)
 - [GLM-5.3-Flash](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash)
-- [Hermes 稳定 Provider 文档](https://github.com/NousResearch/hermes-agent/blob/v2026.9.24/website/docs/integrations/providers.md)
-- [稳定凭据注册与覆盖变量](https://github.com/NousResearch/hermes-agent/blob/v2026.9.24/hermes_cli/auth.py)
+- [Hermes 稳定 Provider 文档](https://github.com/NousResearch/hermes-agent/blob/v1.1.1/apps/docs/content/en/integrations/providers.md)
+- [稳定凭据注册与覆盖变量](https://github.com/NousResearch/hermes-agent/blob/v1.1.1/hermes_cli/auth.py)
 
 ## ➡️ 下一步
 
@@ -307,6 +302,8 @@ hermes model
 - https://docs.bigmodel.cn/cn/coding-plan/tool/others
 
 ## 🧾 R2 官方同步记录
+
+以下为历史核对记录，当前配置请看页首。
 
 - source_id: `zhipu-glm`
 - checked_at: `2026-09-30`
