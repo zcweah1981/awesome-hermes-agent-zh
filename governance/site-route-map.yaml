@@ -79,10 +79,10 @@ routes:
   page_type: doc-page
   title: 💻 03-进入终端并连接服务器
   section: connect-terminal
-  description: 一句话先说清楚：这一页不教你安装 Hermes，而是先带你进入“后面真正要执行命令的那个终端”。
+  description: 安装 Hermes Agent 前，按 macOS、Linux、Windows 或云主机选择终端。了解怎样用 SSH 连接 VPS，确认命令运行在哪台机器上，并用 git --version 检查安装环境。
   order: 5
   status: published
-  updated: '2026-04-28'
+  updated: '2026-12-28'
   source_type: original
   nav_group: 01-先跑起来
   source_refs:
@@ -539,10 +539,10 @@ routes:
   page_type: doc-page
   title: 🤖 04-自定义 AI 大模型
   section: custom-model
-  description: 这一页只解决一件事：
+  description: 用 hermes model 选择模型服务，核对按量 API 与编程套餐的端点和密钥。需要自定义网关时，检查模型 ID、上下文长度和备用模型配置，并用一次对话验证请求去向。
   order: 36
   status: published
-  updated: '2026-04-28'
+  updated: '2026-12-28'
   source_type: original
   nav_group: 03-玩出花样
 - source: docs/01-从这开始/03-玩出花样/05-让工具更顺手.md
@@ -645,10 +645,10 @@ routes:
   page_type: module-overview
   title: 🧠 03-接入外部记忆系统
   section: overview
-  description: 这一页只解决一件事：
+  description: 判断 Hermes Agent 的内建记忆能否满足当前需求，区分 USER.md 中的个人偏好和 MEMORY.md 中的项目背景，再比较 Holographic 与 Honcho 的适用场景。
   order: 44
   status: published
-  updated: '2026-04-28'
+  updated: '2026-12-28'
   source_type: original
   nav_group: 03-接入外部记忆系统
 - source: docs/01-从这开始/04-自己造东西/03-接入外部记忆系统/02-Holographic记忆.md
