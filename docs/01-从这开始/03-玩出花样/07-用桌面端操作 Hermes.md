@@ -4,20 +4,21 @@
 
 > 从桌面安装、配模型、完成第一个文件任务开始，再做会议纪要、表格核对和资料整理。需要服务器长期运行时，最后再接远程后端。
 
-**2026-12-21 发行复核｜先按系统下载，再决定在哪台机器运行**
+**2026-12-28 发行复核｜先核系统版本，再按架构下载**
 
-[官方稳定版 v1.0.8](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8#desktop-downloads)已经提供完整桌面安装包。下表对应发布页，不用到 main 或 canary 找包。
+[官方稳定版 v1.1.1](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1#desktop-downloads)的发布正文列出六项桌面下载。不要以 main 或更新日期较新的 canary 代替稳定版；GitHub 附件列表为空也不代表正文没有下载入口。系统门槛以[该标签的包构建说明](https://github.com/NousResearch/hermes-agent/blob/v1.1.1/apps/desktop/BUILDING.md)为准。下表是官方资料核对，不是安装实测。
 
 | 你的电脑 | 在官方发布页选哪项 |
 |---|---|
-| Windows，Intel 或 AMD 的 64 位电脑 | Windows · x64；发布页另有 Universal |
-| Windows，ARM64 电脑 | Windows · ARM64。不确定就先看「设置 → 系统 → 关于 → 系统类型」 |
-| macOS，Apple Silicon（M 系列） | macOS · Apple Silicon；本次发布表没有 Intel Mac 包 |
-| Linux | Linux · x64 或 ARM64 的 AppImage；可用 `uname -m` 判断，`x86_64` 选 x64，`aarch64` 选 ARM64 |
+| Windows 11 22H2 或更新（build 22621+），Intel/AMD x64 | Windows · x64；发布页另有 Universal，MSIX 和 Store 均有该系统门槛 |
+| Windows 11 22H2 或更新（build 22621+），ARM64 | Windows · ARM64；先在「设置 → 系统 → 关于」核对系统类型和版本 |
+| Windows 10 或较早的 Windows 11 | 不选完整桌面 MSIX/Store 包；先核对终端原生 PowerShell 或 WSL2 安装路线 |
+| macOS 13 Ventura 或更新，Apple Silicon（M 系列） | macOS · Apple Silicon；稳定发行表无 Intel Mac 包 |
+| Linux | Linux · x64 AppImage 需 glibc 2.35+（可选 x64 CUDA/ROCm 本地推理引擎需 2.38+）；ARM64 AppImage 需 glibc 2.39+。用 `uname -m` 核对架构 |
 
 **第一次用，让 Hermes 在这台电脑运行**：安装对应包，启动后配置模型。在本地练习目录用一个无敏感内容的小文件验证首次回复和文件读写。**已经在 VPS 部署 Hermes，只想从电脑操作**：打开桌面的机器连接设置，连已有服务；模型配置、会话和默认工具执行位置看所连接的后端，不会自动复制到本机。不要为了连接桌面重装服务器，也不要把后端端口直接暴露到公网。现行入口和旧版的区别见下文。
 
-桌面应用版本、Agent 发行版本、远端实际运行版本分别核对；Microsoft Store 走自己的更新渠道。下文部分界面及远程旧方案保留其历史基线；本轮核对官方资料，未安装或连接实测。
+桌面应用版本、Agent 发行版本、远端实际运行版本分别核对；Microsoft Store 走自己的更新渠道。Linux x64 AppImage 从 1.1.0 更新到 1.1.1 时，有[上游个案](https://github.com/NousResearch/hermes-agent/issues/176269)报告激活超时及旧桌面快捷方式失效；CLI 仍能运行不能证明桌面回滚成功。升级前保留可恢复的安装文件和配置，更新后分别验证桌面入口和 CLI。下文保留历史操作基线；本轮仅复核资料，未安装或连接实测。
 
 v0.21.7 的源码安装默认跟随 stable；git checkout 桌面可在 Settings → About → Updates 切换 Stable releases / Every commit。这个开关不改变 Store、MSIX 或 bundled 包的更新渠道；源码领先 latest 时不会降级，fork／mirror 仍走 main。详情见[版本与更新通道](/docs/reference/latest-features)。
 
@@ -54,10 +55,11 @@ Desktop 使用与 CLI/Gateway 相同的 Agent 核心。同一后端、同一 pro
 
 | 系统 | 官方路线与边界 | 首次验收 |
 |---|---|---|
-| macOS Apple Silicon | 从[官方桌面入口](https://hermes-agent.nousresearch.com/desktop)取得对应安装包 | 能启动窗口，并完成模型配置 |
-| macOS Intel | 固定标签的安装说明明确不支持 Intel Mac | 不把 Apple Silicon 安装包当作兼容方案 |
-| Windows 10 / 11 | 官方桌面安装包；核对架构与下载项。终端安装也有原生 PowerShell 路线 | 窗口启动与首次回复分别验证；部分功能有平台限制 |
-| Linux | 新装优先选官方发布表的 AppImage；已有源码安装可参考下方的 CLI 启动及构建示例 | 有可用图形会话，原生模块安装完成，窗口能打开 |
+| macOS Apple Silicon | macOS 13+；从本页开头的稳定版发布表选包 | 能启动窗口，并完成模型配置 |
+| macOS Intel | 该稳定发行表无 Intel Mac 安装包 | 不把 Apple Silicon 安装包当作兼容方案 |
+| Windows 11 22H2+ | build 22621+ 才满足 Store/MSIX 的系统门槛，核对 x64 或 ARM64 | 窗口启动与首次回复分别验证 |
+| Windows 10 或更早的 Windows 11 | 先看[终端安装](/docs/start/get-running/install-hermes)，原生 PowerShell 或 WSL2；不要把桌面包兼容性与 CLI 支持混为一谈 | 终端启动与首次回复分别验证 |
+| Linux | 按稳定版发布表选 AppImage，先核对架构与 glibc：x64 2.35+、ARM64 2.39+ | 检查可用图形会话、运行时依赖及窗口能否打开 |
 | WSL2 | CLI 是支持路线；桌面运行涉及 WSLg，不能把普通 SSH shell 当图形桌面 | 核对图形环境及工具实际访问的 Windows/WSL 文件位置 |
 
 已有 CLI 安装时，可在对应环境启动：

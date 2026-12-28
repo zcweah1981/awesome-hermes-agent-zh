@@ -575,10 +575,10 @@ routes:
   page_type: doc-page
   title: "Hermes Agent 桌面版下载与安装｜连接本机或 VPS"
   section: desktop-app
-  description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 桌面版官方安装包。区分本机运行和连接已有 VPS，核对远端 Gateway、模型配置与工具执行位置，再用一个本地文件验证首次读写任务。"
+  description: "按 Windows、macOS 或 Linux 的系统版本与架构选择 Hermes Agent 桌面版官方安装包。区分本机运行和连接已有 VPS，核对远端 Gateway、模型配置与工具执行位置，再用一个本地文件验证首次读写任务。"
   order: 39
   status: published
-  updated: '2026-12-21'
+  updated: '2026-12-28'
   source_type: feature_deep_dive
   nav_group: 03-玩出花样
   source_refs:
@@ -589,8 +589,8 @@ routes:
     - hermes-official-github
   source_review:
     state: official-source-confirmed
-    checked_at: '2026-10-26'
-    note: "2026-10-26局部复核v0.22.5 tag与更新渠道、PM运行时及插件迁移；exe/dmg本次未更新，旧会话限制保留历史限定，未安装实测。"
+    checked_at: '2026-12-28'
+    note: "复核 v1.1.1 正式发行表、Windows MSIX/Store、macOS 和 AppImage 系统门槛及 Linux 更新个案，保留历史操作基线，未安装实测。"
 - source: docs/01-从这开始/03-玩出花样/08-教-Hermes-学习新技能-learn.md
   slug: /start/personalize/learn
   module: start
@@ -2139,12 +2139,12 @@ routes:
   slug: /reference/latest-features
   module: reference
   page_type: doc-page
-  title: "Hermes Agent v1.0.8｜稳定版更新与桌面渠道"
+  title: "Hermes Agent v1.1.1｜稳定版更新与桌面渠道"
   section: latest-features
-  description: "查看 Hermes Agent v1.0.8 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。连接 VPS 前，先检查应用版本、服务器运行版本和镜像标签。另附历史版本插件目录回退的原因和验证步骤。"
+  description: "查看 Hermes Agent v1.1.1 桌面安装包与远程后端的版本区别，按 CLI、Store 或容器选择更新渠道。连接 VPS 前，先检查应用版本、服务器运行版本和镜像标签。另附历史版本插件目录回退的原因和验证步骤。"
   order: 131
   status: published
-  updated: '2026-12-21'
+  updated: '2026-12-28'
   source_type: official-reference
   nav_group: 06-reference
   source_refs:
@@ -2155,8 +2155,8 @@ routes:
     - hermes-official-docs
   source_review:
     state: official-source-confirmed
-    checked_at: '2026-11-24'
-    note: "2026-11-24局部复核 v0.23.4 发布 API、固定提交及更新渠道；独立 exe/dmg 本次未更新，旧插件目录排障保留，未安装、升级或调用 API 实测。"
+    checked_at: '2026-12-28'
+    note: "复核 v1.1.1 稳定发布 API、正文六项桌面下载与 Mobile/Gateway 登录修复，历史插件目录排障保留，未安装、升级或调用 API 实测。"
 - source: docs/03-国内落地/02-国内模型/09-MiMo V2.6 接入.md
   slug: /china/models/mimo-v26
   module: china
