@@ -1195,7 +1195,7 @@ routes:
   slug: /china/deploy
   module: china
   page_type: module-overview
-  title: "Hermes Agent 国内部署教程｜已有 VPS、阿里云与腾讯云轻量服务器"
+  title: "Hermes Agent 国内部署教程｜VPS、阿里云和腾讯云"
   section: overview
   description: "在国内服务器上部署 Hermes Agent，已有 Linux VPS 怎样安装并验证？按终端或 Docker 选择步骤，检查模型回复、Gateway 状态和持久化目录。需要新购服务器时，对照阿里云和腾讯云轻量服务器教程，确认镜像、网络和消息接入条件。"
   order: 85
@@ -1387,7 +1387,7 @@ routes:
   slug: /china/models/glm-coding-plan
   module: china
   page_type: doc-page
-  title: "智谱 GLM Coding Plan 接入 Hermes｜国内端点与 API Key 配置"
+  title: "智谱 GLM Coding Plan 接入 Hermes｜国内配置"
   section: glm-coding-plan
   description: "如何在 Hermes Agent 中使用智谱 GLM Coding Plan？核对国内编程专用端点、个人与团队 API Key，配置原生 zai 提供商并验证模型回复与套餐用量。遇到认证失败、模型不可用或限流时，按错误码检查账户权限和调度规则。"
   order: 95
@@ -2139,7 +2139,7 @@ routes:
   slug: /reference/latest-features
   module: reference
   page_type: doc-page
-  title: "Hermes Agent 版本更新教程｜v1.1.1 稳定版与升级验证"
+  title: "Hermes Agent 版本更新｜v1.1.1 稳定版"
   section: latest-features
   description: "Hermes Agent 怎么更新到稳定版？查看 v1.1.1 发布说明，先核对桌面安装包与远程后端版本，再按 CLI、Microsoft Store 或 Docker 容器选择升级方式。了解如何检查更新、验证 Gateway 状态、处理升级失败，以及历史插件目录回退问题。"
   order: 131

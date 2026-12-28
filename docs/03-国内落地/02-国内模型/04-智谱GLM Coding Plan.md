@@ -1,4 +1,4 @@
-# 04-智谱 GLM Coding Plan 接入 Hermes｜国内端点与 API Key 配置
+# 04-智谱 GLM Coding Plan 接入 Hermes｜国内配置
 
 要让 Hermes Agent 使用国内智谱 GLM Coding Plan，先确认 **Key 属于哪种套餐**，再指定国内编程端点。模型能回复只说明请求成功，实际扣了哪份额度还要去智谱控制台核对。
 
