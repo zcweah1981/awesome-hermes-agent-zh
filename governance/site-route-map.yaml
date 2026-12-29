@@ -104,7 +104,7 @@ routes:
   description: "按 Windows、macOS 或 Linux 选择 Hermes Agent 终端安装器或桌面安装包。安装后检查版本、PATH 和首次模型回复，已有 VPS 时可连接远端，遇到下载失败、命令找不到或接口报错时按步骤排查。"
   order: 6
   status: published
-  updated: '2026-12-27'
+  updated: '2026-12-29'
   source_type: original
   nav_group: 01-先跑起来
   source_refs:
@@ -1777,7 +1777,7 @@ routes:
   description: "按安装渠道与操作系统排查 Hermes 命令、PATH、依赖和下载错误，区分原生 Windows、WSL2、桌面包及 Docker，避免盲目换源或重装。"
   order: 114
   status: published
-  updated: '2026-12-24'
+  updated: '2026-12-29'
   source_type: original
   nav_group: 05-遇到问题
   source_refs:
