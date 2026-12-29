@@ -2,7 +2,9 @@
 
 在 Windows、macOS 或 Linux 上安装 Hermes Agent，先选图形桌面或命令行。想直接打开窗口聊天，按下表核对系统和处理器，再下载 [v1.1.1 桌面包](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1#desktop-downloads)。在 VPS 上运行，选终端安装器；已有后端可以从[桌面应用](/docs/start/personalize/desktop-app)连接。
 
-桌面版打开后，选好模型并发送一条测试消息。命令行安装后，重新打开终端，运行 `hermes --version` 和 `hermes doctor`，再按[国内模型配置](/docs/china/models)验证首次回复。[下载失败或找不到 hermes 命令](/docs/issues/install-environment)时先查网络和 PATH；模型请求返回 401、403、404 时看 [Provider 排障](/docs/issues/provider-endpoint)。
+桌面版打开后，选好模型并发送一条测试消息。命令行安装后，重新打开终端，运行 `hermes --version` 和 `hermes doctor`，再按[国内模型配置](/docs/china/models)验证首次回复。
+
+按症状排查：[脚本下载失败](/docs/issues/install-environment#faq-install-script-fails) · [依赖下载卡住](/docs/issues/install-environment#faq-china-mirror) · [找不到 hermes 命令](/docs/issues/install-environment#faq-command-not-found) · [模型返回 401、403 或 404](/docs/issues/provider-endpoint)。
 
 ## 🧭 先选对应系统与入口
 
