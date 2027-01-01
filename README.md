@@ -5,12 +5,11 @@
 
 <div align="center">
 
-**一套面向中文用户的 Hermes Agent 实战入口**
+**社区维护的 Hermes Agent 中文实战指南**
 
-从第一次跑通，到日常上手、现成方案、国内落地、迁移判断、排障参考，再到系统化搭建。  
-这里不是零散资料堆，而是一套可以顺着往下走的中文路径。
+初次使用 Hermes？跟着教程完成安装，发起第一次对话。已经装好了？按下面的任务查配置、找示例或排查故障。
 
-<a href="https://hermes-zh.com"><strong>🌐 访问中文站官网：https://hermes-zh.com</strong></a>
+<a href="https://hermes-zh.com/"><strong>🌐 访问 Hermes 中文站</strong></a>
 
 桌面版主线：[安装、国内模型与办公实战](./docs/01-从这开始/03-玩出花样/07-用桌面端操作%20Hermes.md)。
 近期变化：[最新功能与版本边界](./docs/06-reference/12-最新功能与版本边界.md)（稳定版与主干分别说明）。
@@ -65,11 +64,11 @@ Hermes Agent 中文站，是一套围绕 Hermes Agent 的中文实战文档入�
 
 | 你现在最想做什么 | 直接进入 | 你会得到什么 |
 |---|---|---|
-| 我第一次接触 Hermes，想先跑通一次 | [01-从这开始](./docs/01-从这开始/总览.md) | 安装、第一次互动、开始上手、个性化与系统化扩展路径 |
+| 我第一次接触 Hermes，想先跑通一次 | [01-从这开始](./docs/01-从这开始/总览.md) | 按系统选[桌面版安装包](https://hermes-zh.com/docs/start/personalize/desktop-app)，或跟着[命令行安装教程](https://hermes-zh.com/docs/start/get-running/install-hermes)验证安装结果 |
 | 我不想自己从零搭，想直接拿现成工作流 | [02-现成方案](./docs/02-现成方案/01-总览.md) | 内容创作、办公效率、应用开发等现成方案与可下载包 |
-| 我在国内使用，想先把模型、部署、入口方式理顺 | [03-国内落地](./docs/03-国内落地/01-总览.md) | 国内部署、国内模型、国内入口方式的完整中文路线 |
+| 我在国内使用，想先把模型、部署、入口方式理顺 | [03-国内落地](./docs/03-国内落地/01-总览.md) | 先选[国内部署方式](https://hermes-zh.com/docs/china/deploy)，再查[国内模型接入指南](https://hermes-zh.com/docs/china/models) |
 | 我已经在用 OpenClaw，想判断要不要迁、怎么迁 | [04-从OpenClaw过来](./docs/04-从OpenClaw过来/01-总览.md) | 对比、迁移判断、共存方式、迁移路径与检查清单 |
-| 我现在卡住了，想快速定位问题 | [05-遇到问题](./docs/05-遇到问题/01-总览.md) | 安装、模型、CLI、Gateway、MCP、Profiles、远程后端排障 |
+| 我现在卡住了，想快速定位问题 | [05-遇到问题](./docs/05-遇到问题/01-总览.md) | 脚本失败或找不到命令，查[安装排障](https://hermes-zh.com/docs/issues/install-environment)。控制台打不开，查[Dashboard 启动与访问](https://hermes-zh.com/docs/china/entry/dashboard) |
 | 我不是来学概念，我只想查命令/配置/参考 | [06-reference](./docs/06-reference/01-总览.md) | CLI、Slash Commands、Profiles、环境变量、Tools、Toolsets、MCP、Skills 目录 |
 
 <p align="center">
